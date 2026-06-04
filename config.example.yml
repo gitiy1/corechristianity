@@ -1,0 +1,65 @@
+site:
+  title: "Core Christianity Bilingual"
+  description: "Bilingual Core Christianity articles for e-readers."
+  base_url: "${SITE_BASE_URL}"
+  output_dir: "public"
+  state_file: ".cc-sync/state.json"
+  cache_dir: ".cc-sync/cache"
+
+source:
+  sanity_project_id: "3y7lyjyz"
+  sanity_dataset: "production"
+  sanity_api_version: "2023-07-20"
+  limit: 10
+  include_state_articles: false
+  resource_types:
+    - articles
+    - top-questions
+    - core-truths
+    - guides
+
+translation:
+  enabled: "${TRANSLATION_ENABLED:-true}"
+  provider: "openai"
+  api_key: "${OPENAI_API_KEY}"
+  api_keys: "${OPENAI_API_KEYS}"
+  base_url: "${OPENAI_BASE_URL}"
+  model: "gemma-4-31b-it"
+  target_language: "Simplified Chinese"
+  bilingual_mode: "parallel"
+  request_interval_seconds: 6
+  rpm: 12
+  max_requests_per_run: 0
+  chunk_chars: 12000
+  batch_enabled: true
+  batch_separator: "%%"
+  max_batch_items: 8
+  max_batch_chars: 80000
+  budget_exceeded: "keep_original"
+  max_retries: 3
+  base_retry_delay_seconds: 2
+  reasoning_effort: "high"
+  max_completion_tokens: 32768
+  temperature: 0.2
+
+readeck:
+  enabled: "${READECK_ENABLED:-false}"
+  base_url: "${READECK_BASE_URL}"
+  token: "${READECK_TOKEN}"
+  label: "core-christianity"
+  translated_label: "translated"
+  collection_name: "Core Christianity"
+  keep: 10
+  archive_before_delete: false
+  existing_policy: "replace"
+  image_mode: "multipart"
+  allowed_image_hosts:
+    - cdn.sanity.io
+  max_image_count: 12
+  max_image_bytes: 5000000
+  max_total_image_bytes: 30000000
+  request_timeout_seconds: 120
+
+bible:
+  enabled: true
+  usfx_zip_path: ".cc-sync/cache/cmn-cu89s_usfx.zip"
